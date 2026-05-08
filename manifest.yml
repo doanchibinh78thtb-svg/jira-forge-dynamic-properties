@@ -1,0 +1,35 @@
+modules:
+  jira:issueContext:
+    - key: risk-score-context
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+      title: "Risk Assessment"
+      label: "Risk Score"
+      status:
+        type: lozenge
+        value:
+          label: "Calculating"
+          type: default
+      dynamicProperties:
+        function: get-risk-score-func
+
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: get-risk-score-func
+      handler: index.getRiskScore
+
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+
+app:
+  runtime:
+    name: nodejs22.x
+  id: ari:cloud:ecosystem::app/04b246d2-27bb-4d30-b38e-a5852b74a858
+
+permissions:
+  scopes:
+    - read:jira-work
